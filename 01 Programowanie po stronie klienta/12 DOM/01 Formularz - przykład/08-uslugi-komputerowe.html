@@ -4,17 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Konfigurator usług komputerowych</title>
-    <style>
-        /* body {
-            color: white;
-            background-color: rgb(56, 56, 56);
-            font-family: sans-serif;
-        }
-        .usluga {
-            border: 1px, solid, white;
-            border-radius: 10px;
-        } */
-
+<style>
         * {
             box-sizing: border-box;
         }
@@ -22,108 +12,172 @@
         body {
             margin: 0;
             padding: 30px 15px;
-            font-family: Arial, sans-serif;
-            color: #e5e7eb;
-            background-color: #111827;
+            font-family: -apple-system, sans-serif;
+            color: #1f2937;
+            background-color: #ffffff;
         }
 
-        form {
-            max-width: 450px;
+        .karta {
+            max-width: 560px;
             margin: 0 auto;
-            padding: 25px;
-            background-color: #1f2937;
-            border: 1px solid #374151;
+            padding: 32px;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+        }
+
+        .naglowek {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .ikona {
+            width: 44px;
+            height: 44px;
+            background-color: #eef2ff;
+            color: #3b5bdb;
             border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
         h1 {
-            max-width: 450px;
-            margin: 0 auto 8px;
-            color: #f9fafb;
-            font-size: 25px;
+            margin: 0 0 4px 0;
+            color: #111827;
+            font-size: 24px;
+            font-weight: 600;
         }
 
-        body > p {
-            max-width: 450px;
-            margin: 0 auto 20px;
-            color: #9ca3af;
+        .naglowek p {
+            margin: 0;
+            color: #6b7280;
             font-size: 14px;
         }
 
-        h3 {
-            margin: 15px 0 12px;
-            color: #c7d2fe;
+        .sekcja-tytul {
+            display: block;
+            margin: 0 0 12px 0;
+            color: #1f2937;
             font-size: 14px;
+            font-weight: 500;
         }
 
         .usluga {
-            display: block;
-            margin-bottom: 8px;
-            padding: 13px;
-            color: #e5e7eb;
-            background-color: #273449;
-            border: 1px solid #3b475b;
-            border-radius: 8px;
-            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 16px 18px;
+            color: #111827;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 15px;
             cursor: pointer;
+            transition: border-color 0.15s, background-color 0.15s;
         }
 
         .usluga:hover {
-            background-color: #334155;
-            border-color: #6366f1;
+            border-color: #cbd5e1;
+            background-color: #f9fafb;
+        }
+
+        .usluga-lewa {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .cena {
+            font-weight: 500;
+            color: #111827;
         }
 
         input[type="checkbox"] {
-            accent-color: #6366f1;
+            width: 17px;
+            height: 17px;
+            margin: 0;
+            accent-color: #2b44a8;
+            border: 1px solid #9ca3af;
+            border-radius: 4px;
             cursor: pointer;
         }
 
-        form p {
-            color: #9ca3af;
-            font-size: 12px;
+        .regulamin-sekcja {
+            margin-top: 24px;
+        }
+
+        .regulamin-sekcja h3 {
+            margin: 0 0 6px 0;
+            color: #111827;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .regulamin-sekcja p {
+            margin: 0 0 16px 0;
+            color: #6b7280;
+            font-size: 13px;
             line-height: 1.5;
         }
 
-        #regulamin {
-            margin-right: 6px;
+        .regulamin-zgoda {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: #111827;
+            cursor: pointer;
         }
 
         #oblicz {
             width: 100%;
-            padding: 12px;
-            margin-top: 12px;
-            color: white;
-            background-color: #4f46e5;
+            padding: 14px;
+            margin-top: 22px;
+            color: #ffffff;
+            background-color: #2b44a8;
             border: none;
-            border-radius: 7px;
-            font-size: 14px;
-            font-weight: bold;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 500;
             cursor: pointer;
+            transition: background-color 0.15s;
         }
 
         #oblicz:hover:not(:disabled) {
-            background-color: #6366f1;
+            background-color: #23388c;
         }
 
         #oblicz:disabled {
-            background-color: #374151;
-            color: #9ca3af;
+            background-color: #9ca3af;
+            color: #f3f4f6;
             cursor: not-allowed;
         }
 
-        #wynik {
-            max-width: 450px;
-            margin: 15px auto;
-            padding: 15px;
-            color: #e5e7eb;
-            background-color: #1f2937;
-            border: 1px solid #374151;
-            border-radius: 8px;
-            font-size: 14px;
-            line-height: 1.7;
+        .podsumowanie {
+            margin-top: 20px;
+            padding: 18px 20px;
+            background-color: #f3f4f6;
+            border-radius: 10px;
         }
 
+        .podsumowanie h4 {
+            margin: 0 0 6px 0;
+            color: #111827;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        #wynik {
+            margin: 0;
+            color: #6b7280;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
     </style>
 </head>
 
