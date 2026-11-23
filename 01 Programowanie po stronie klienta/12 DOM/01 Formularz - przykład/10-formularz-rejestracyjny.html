@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Formularz rejestracyjny</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <h1>Formularz rejestracyjny</h1>
+
+    <form method="post" name="formularz">
+        <label>
+            Imię i nazwisko:
+            <input type="text" name="imieNazwisko" id="imieNazwisko">
+        </label> <br><br>
+
+        <label>
+            Data urodzenia:
+            <input type="date" name="data" id="data">
+        </label> <br><br>
+
+        <label>
+            Email:
+            <input type="email" name="email" id="email">
+        </label> <br><br>
+
+        <label>
+            Kategoria wiekowa:
+            <select name="kategoria">
+                <option value="junior" >Junior</option>
+                <option value="senior" >Senior</option>
+                <option value="master" >Master</option>
+            </select>
+        </label> <br><br>
+
+        <fieldset>
+            <legend>Poziom zaawansowania</legend>
+            
+            <label>
+                <input type="radio" value="poczatkujacy" name="poziom">
+                Początkujący
+            </label> <br>
+
+            <label>
+                <input type="radio" value="sredni" name="poziom">
+                Średni
+            </label> <br>
+
+            <label>
+                <input type="radio" value="zzawansowany" name="poziom">
+                Zaawansowany
+            </label>
+        </fieldset> <br>
+
+        <fieldset>
+            <legend>Usługi dodatkowe</legend>
+            
+            <label>
+                <input type="checkbox" value="koszulka" name="poziom">
+                Koszulka
+            </label> <br>
+
+            <label>
+                <input type="checkbox" value="numerStartowy" name="poziom">
+                Numer startowy
+            </label> <br>
+
+            <label>
+                <input type="checkbox" value="napoje" name="poziom">
+                Napoje
+            </label>
+        </fieldset> <br>
+
+        <label>
+            Uwagi: <br>
+            <textarea name="uwagi" id="uwagi"></textarea>
+        </label> <br><br>
+
+        <input type="submit" value="Zarejestruj się">
+    </form>
+
+    <script>
+        let formularz = document.forms["formularz"];
+        
+        formularz.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let imieNazwisko = document.getElementById("imieNazwisko").value;
+            let data = document.getElementById("data").value;
+            let email = document.getElementById("email").value;
+
+            let kategoria = document.querySelector('[name="kategoria"]').value;
+
+            let poziom = document.querySelector('input[name="poziom"]:checked');
+
+            if (poziom != null) {
+                poziom = poziom.value;
+            } else {
+                poziom = "Nie wybrano";
+            }
+
+            let uslugi = document.querySelectorAll('input[name="uslugi"]:checked');
+
+            let wybraneUslugi = [];
+
+            uslugi.forEach(function(usluga) {
+                wybraneUslugi.push(usluga.value);
+            });
+
+            let uwagi = document.getElementById("uwagi").value;
+
+            console.log("Imię i nazwisko: " + imieNazwisko);
+            console.log("Data urodzenia: " + data);
+            console.log("Email: " + email);
+            console.log("Kategoria wiekowa: " + kategoria);
+            console.log("Poziom zaawansowania: " + poziom);
+            console.log("Usługi dodatkowe: " + wybraneUslugi.join(", "));
+            console.log("Uwagi: " + uwagi);
+
+        });
+    </script>
+</body>
+</html>

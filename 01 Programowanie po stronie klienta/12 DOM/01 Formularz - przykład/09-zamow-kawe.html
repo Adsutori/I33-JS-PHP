@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zamów kawę</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <h1>Zamów kawę</h1>
+
+    <form>
+        <label>
+            Wybierz kawę
+            <select name="rodzaj" id="rodzaj">
+                <option class="rodzaj" value="espresso">Espresso</option>
+                <option class="rodzaj" value="latte">Latte</option>
+                <option class="rodzaj" value="cappuccino">Cappuccino</option>
+                <option class="rodzaj" value="americano">Americano</option>
+            </select>
+        </label> <br><br>
+
+        <fieldset>
+            <legend>Rozmiar kawy:</legend>
+
+            <label>
+                <input type="radio" value="mala" name="rozmiar">
+                Mała
+            </label>
+
+            <label>
+                <input type="radio" value="srednia" name="rozmiar">
+                Średnia
+            </label>
+
+            <label>
+                <input type="radio" value="duza" name="rozmiar">
+                Duża
+            </label>
+        </fieldset> <br>
+
+        <fieldset>
+            <legend>Dodatki:</legend>
+
+            <label>
+                <input type="checkbox" value="mleko" name="dodatki">
+                Mleko
+            </label>
+
+            <label>
+                <input type="radio" value="cukier" name="dodatki">
+                Cukier
+            </label>
+
+            <label>
+                <input type="radio" value="syropWaniliowy" name="dodatki">
+                Syrop waniliowy
+            </label>
+
+            <label>
+                <input type="radio" value="czekolada" name="dodatki">
+                Czekolada
+            </label>
+        </fieldset> <br>
+
+        <label>
+            Metoda płatności:
+            <select name="platnosc">
+                <option value="gotowka">Gotówka</option>
+                <option value="karta">Karta</option>
+                <option value="blik">BLIK</option>
+            </select>
+        </label> <br><br>
+
+        <input type="button" id="zamow" value="Zamów">
+    </form>
+
+    <h2>Podsumowanie zamówienia</h2>
+
+    <div id="wynik"></div>
+
+    <script>
+    function wyswietlPodsumowanie() {
+        let wynik = document.getElementById('wynik');
+
+        let rodzaj = document.getElementById('rodzaj').value;
+        let rozmiar = document.querySelector('input[name="rozmiar"]:checked');
+        let dodatki = document.querySelectorAll('input[name="dodatki"]:checked');
+        let platnosc = document.querySelector('select[name="platnosc"]').value;
+
+        let nazwaKawy = document.querySelector('#rodzaj option:checked').textContent;
+
+        let nazwaRozmiaru;
+
+        if (rozmiar) {
+            nazwaRozmiaru = rozmiar.parentElement.textContent.trim();
+        } else {
+            nazwaRozmiaru = "Nie wybrano";
+        }
+
+        let listaDodatkow = [];
+
+        dodatki.forEach(function(dodatek) {
+            listaDodatkow.push(dodatek.parentElement.textContent.trim());
+        });
+
+        let nazwaPlatnosci = document.querySelector('select[name="platnosc"] option:checked').textContent;
+
+        wynik.innerHTML = `
+            <b>Kawa</b>: ${nazwaKawy} (${nazwaRozmiaru})<br>
+            <b>Dodatki</b>: ${listaDodatkow.length > 0 ? listaDodatkow.join(', ') : "Brak"}<br>
+            <b>Płatność</b>: ${nazwaPlatnosci}
+        `;
+
+        alert(
+            `Zamówienie przyjęte!\n` +
+            `Kawa: ${nazwaKawy}\n` +
+            `Rozmiar: ${nazwaRozmiaru}\n` +
+            `Metoda płatności: ${nazwaPlatnosci}`
+        );
+    }
+
+    let zamow = document.getElementById('zamow');
+
+    zamow.addEventListener('click', wyswietlPodsumowanie);
+
+    </script>
+</body>
+</html>
