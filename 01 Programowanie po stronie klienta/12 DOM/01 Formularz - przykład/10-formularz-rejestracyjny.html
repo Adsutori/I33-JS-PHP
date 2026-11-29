@@ -8,6 +8,7 @@
 <body>
     <h1>Formularz rejestracyjny</h1>
 
+    <div id="block">
     <form method="post" name="formularz">
         <label>
             Imię i nazwisko:
@@ -76,15 +77,16 @@
             <textarea name="uwagi" id="uwagi"></textarea>
         </label> <br><br>
 
-        <input type="submit" value="Zarejestruj się">
+        <input type="submit" value="Zarejestruj się" class="submit">
     </form>
+    </div>
 
     <script>
         let formularz = document.forms["formularz"];
         
         formularz.addEventListener("submit", function(event) {
 
-            event.preventDefault();
+            event.preventDefault(); // nie chcemy na serwer wysylac danych jakby i refreshowac calej stronki (no bo dane by zniknely)
 
             let imieNazwisko = document.getElementById("imieNazwisko").value;
             let data = document.getElementById("data").value;

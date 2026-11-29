@@ -9,6 +9,7 @@
 <body>
     <h1>Zamów kawę</h1>
 
+    <div id="block">
     <form>
         <label>
             Wybierz kawę
@@ -72,12 +73,11 @@
             </select>
         </label> <br><br>
 
-        <input type="button" id="zamow" value="Zamów">
+        <input type="button" id="zamow" value="Zamów" class="submit">
     </form>
 
-    <h2>Podsumowanie zamówienia</h2>
-
-    <div id="wynik"></div>
+    <div id="wynik"><h2>Podsumowanie zamówienia</h2></div>
+    </div>
 
     <script>
     function wyswietlPodsumowanie() {
@@ -93,7 +93,7 @@
         let nazwaRozmiaru;
 
         if (rozmiar) {
-            nazwaRozmiaru = rozmiar.parentElement.textContent.trim();
+            nazwaRozmiaru = rozmiar.parentElement.textContent.trim();   // trim to jest jakby strip w pythonie czy cos
         } else {
             nazwaRozmiaru = "Nie wybrano";
         }
