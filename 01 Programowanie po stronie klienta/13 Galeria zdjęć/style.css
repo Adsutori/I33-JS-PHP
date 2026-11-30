@@ -1,0 +1,47 @@
+body {
+    background-color: beige;
+    display: grid;
+    grid-template-areas:
+        "naglowek naglowek"
+        "miniatura duze_zdjecie"
+        "stopka stopka";
+
+    grid-template-columns: 30% 70%;
+
+}
+
+header,
+footer {
+    background-color: blue;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+header {
+    grid-area: naglowek;
+}
+
+aside {
+    background-color: aquamarine;
+    grid-area: miniatura;
+    text-align: center;
+    padding: 20px 0 20px 0;
+}
+
+main {
+    background-color: pink;
+    grid-area: duze_zdjecie;
+}
+
+footer {
+    grid-area: stopka;
+}
+
+aside img {
+    width: 80%;
+}
+
+main img {
+    max-width: 80%;
+}

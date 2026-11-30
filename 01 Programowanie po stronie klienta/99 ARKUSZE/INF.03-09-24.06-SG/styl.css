@@ -1,0 +1,76 @@
+* {
+    font-family: Georgia;
+    color: white;
+}
+
+header, footer {
+    background-color: maroon;
+    text-align: center;
+    padding: 2px;
+}
+
+#lewy {
+    float: left;
+}
+
+#srodkowy {
+    float: left;
+    width: 70%;
+}
+
+#prawy {
+    float: right;
+}
+
+#miniatury {
+    clear: both;
+    background-color: maroon;
+    height: 70px;
+}
+
+#lewy, #srodkowy, #prawy {
+    background-color: lightsalmon;
+    height: 527px;
+}
+
+#lewy, #prawy {
+    width: 15%;
+}
+
+button {
+    background-color: lightsalmon;
+    color: maroon;
+    border: none;
+    font-size: 400%;
+    display: block;
+    margin: auto;
+    padding-top: 210px;
+}
+
+@keyframes animacjaMiniatury {
+    from { padding-left: 50px; }
+    to { padding-left: 0px; }
+}
+
+.obrazyMiniatur {
+    height: 70px;
+    animation-name: animacjaMiniatury;
+    animation-duration: 4s;
+}
+
+#obrazGlowny {
+    display: block;
+    margin: auto;
+    padding-top: 45px;
+}
+
+@keyframes animacjaGlowny {
+    from { scale: 100%; }
+    to { scale: 120%; }
+}
+
+.obrazGlowny:hover {
+    scale: 120%;
+    animation-name: animacjaGlowny;
+    animation-duration: 5s;
+}

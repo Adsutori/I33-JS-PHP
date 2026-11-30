@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Biuro turystyczne</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+
+<body>
+    <header>
+        <h1>Zwiedzamy Polskę</h1>
+    </header>
+
+    <main>
+        <section id="lewy">
+            <button id="buttonPoprzednie">&lt;</button>
+        </section>
+
+        <section id="srodkowy">
+            <img src="pliki9/1.jpg" alt="Aktywne zdjęcie" id="obrazGlowny">
+        </section>
+
+        <section id="prawy">
+            <button id="buttonKolejne">&gt;</button>
+        </section>
+
+        <section id="miniatury">
+            <img src="pliki9/1.jpg" alt="Gdańsk" class="obrazyMiniatur">
+            <img src="pliki9/2.jpg" alt="Kraków" class="obrazyMiniatur">
+            <img src="pliki9/3.jpg" alt="Niedzica" class="obrazyMiniatur">
+            <img src="pliki9/4.jpg" alt="Pieniny" class="obrazyMiniatur">
+            <img src="pliki9/5.jpg" alt="Szklarska Poręba" class="obrazyMiniatur">
+            <img src="pliki9/6.jpg" alt="Tatry" class="obrazyMiniatur">
+            <img src="pliki9/7.jpg" alt="Wrocław" class="obrazyMiniatur">
+        </section>
+    </main>
+
+    <footer>
+        <h3>Autorem galerii jest:</h3>
+        <p>0000000000</p>
+        <a href="http://pixabay.com" target="_blank">Więcej zdjęć</a>
+    </footer>
+
+    <script>
+        let numerZdjecia = 1;
+
+        let obrazGlowny = document.getElementById('obrazGlowny');
+        let buttonPoprzednie = document.getElementById('buttonPoprzednie');
+        let buttonKolejne = document.getElementById('buttonKolejne');
+
+        buttonPoprzednie.addEventListener('click', function () {
+            if (numerZdjecia === 1) {
+                numerZdjecia = 7;
+            } else {
+                numerZdjecia--;
+            }
+
+            obrazGlowny.src = `pliki9/${numerZdjecia}.jpg`;
+        });
+
+        buttonKolejne.addEventListener('click', function () {
+            if (numerZdjecia === 7) {
+                numerZdjecia = 1;
+            } else {
+                numerZdjecia++;
+            }
+
+            obrazGlowny.src = `pliki9/${numerZdjecia}.jpg`;
+        });
+    </script>
+</body>
+
+</html>

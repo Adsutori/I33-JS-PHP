@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria zdjec</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>Galeria zdjec</h1>
+    </header>
+
+    <aside>
+        <img src="13.jpg" alt="zdjecie nr 1" onclick="ustawzdjecie(0)">
+        <img src="14.jpg" alt="zdjecie nr 1" onclick="ustawzdjecie(1)">
+        <img src="15.jpg" alt="zdjecie nr 1" onclick="ustawzdjecie(2)">
+        <form>
+            <input type="button" value="&lt;&lt;" onclick="poprzedniezdjecie();">
+            <input type="button" value=">>" onclick="nastepnezdjecie();">
+        </form>
+    </aside>
+
+    <main>
+        <h2 id="tytulzdjecia">Tytuł zdjecia</h2>
+        <figure>
+            <img id="duzezdjecie" src="13.jpg" alt="zdjecie nr 1">
+            <figcaption id="opiszdjecia">opis zdjecia nr 1</figcaption>
+
+        </figure>
+    </main>
+
+    <footer>
+        <p>
+            Krzysztof Januszewski 4F
+        </p>
+    </footer>
+</body>
+
+</html>
