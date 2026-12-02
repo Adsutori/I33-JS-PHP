@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Przykład</title>
+</head>
+
+<body>
+    <form>
+        <br>
+        <label>
+            <input type="checkbox" id="czyPodkreslenie">
+            Podkreślenie
+        </label> <br><br>
+
+        <label>
+            <input type="color" id="jakiKolor">
+            Kolor tekstu
+        </label> <br>
+        
+        <br>
+        <input type="button" value="Dodaj kolejny akapit" onclick="dodaj()">
+    </form>
+
+    <section id="blok">
+        <p>To jest treść w akapicie</p>
+    </section>
+
+    <script>
+        function dodaj() {
+            console.log('Przycisk działa!');
+
+            // stworzenie elementu (tu - akapitu)
+            const nowyParagraf = document.createElement("p");
+
+            // konfigurowanie elementu
+            nowyParagraf.textContent = "nowy akapit z treścią";
+            nowyParagraf.style.color = "red";
+            nowyParagraf.style.border = "1px solid blue";
+
+            if (czyPodkreslenie.checked) {
+                nowyParagraf.style.textDecoration = 'underline';
+            }
+
+            blok.appendChild(nowyParagraf);     // appendChild dodaje element do elementu, na którym ją wywołujemy
+        }
+    </script>
+</body>
+
+</html>
