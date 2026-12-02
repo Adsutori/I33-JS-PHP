@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Walec eliptyczny</title>
+</head>
+<body>
+    <img src="wzory_walec_eliptyczny.png" alt="Walec eliptyczny wzory" style="height: 300px;">
+
+    <form method="post">
+        <label>
+            Półoś a
+            <input type="number" value="3" id="polosA"><br><br>
+        </label>
+        <label>
+            Półoś b
+            <input type="number" value="2" id="polosB"><br><br>
+        </label>
+        <label>
+            Wysokość walca
+            <input type="number" value="5" id="wysokosc"><br><br>
+        </label>
+
+        <fieldset>
+            <legend>Wybór obliczeń</legend>
+
+            <label>
+                <input type="radio" name="wybor" value="Pp" id="wyborPp">
+                Pole jednej podstawy <br>
+            </label>
+            <label>
+                <input type="radio" name="wybor" value="V" id="wyborV">
+                Objętość walca <br>
+            </label>
+            <label>
+                <input type="radio" name="wybor" value="PbV" id="wyborPbV">
+                Pole jednej podstawy <br>
+            </label>
+        </fieldset>
+
+        <br><input type="button" id="Oblicz" value="Oblicz" onclick="oblicz()">
+    </form>
+
+    <p id="odp"></p>
+
+    <script>
+        function oblicz() {
+            let a = Number(document.getElementById('polosA').value);
+            let b = Number(document.getElementById('polosB').value);
+            let h = Number(document.getElementById('wysokosc').value);
+
+            let wybor = document.querySelector('input[name="wybor"]:checked')?.value;
+            
+            let odp = document.getElementById('odp');
+
+            if (a > 0 && b > 0 && h > 0 && wybor) {
+                switch (wybor) {
+                    case 'Pp':
+                        let pp = Math.PI * a * b;
+                        odp.textContent = "Pole jednej podstawy: " + pp.toFixed(2);
+                        break;
+                    case 'V':
+                        let v = Math.PI * a * b * h;
+                        odp.textContent = "Objętość walca: " + v.toFixed(2);
+                        break;
+                    case 'PbV':
+                        let pb = Math.PI * (a + b) * h;
+                        let obj = Math.PI * a * b * h;
+                        odp.textContent = "Pole boczne: " + pb.toFixed(2) + ", Objętość: " + obj.toFixed(2);
+                        break;
+                }
+            } else {
+                odp.textContent = "Proszę wprowadzić poprawne dane!";
+            }
+        }
+    </script>
+</body>
+</html>

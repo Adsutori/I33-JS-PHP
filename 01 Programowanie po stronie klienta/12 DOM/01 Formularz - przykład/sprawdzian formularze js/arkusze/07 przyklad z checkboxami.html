@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Przykład z checkboxami</title>
+</head>
+
+<body>
+    <form>
+        <label>
+            <input class="grI" id="cbOpcja1" type="checkbox" value="100">
+            opcja 1
+        </label>
+        <br>
+        <label>
+            <input class="grI"  id="cbOpcja2" type="checkbox" value="20">
+            opcja 2
+        </label>
+        <br>
+        <label>
+            <input class="grI"  id="cbOpcja3" type="checkbox" value="3">
+            opcja 3
+        </label>
+
+        <hr>
+
+        <label>
+            <input id="cbRegulamin" type="checkbox" value="9999">
+            akceptuję regulamin
+        </label>
+
+        <br>
+        <input type="button" value="sprawdz..." onclick="sprawdz();">
+    </form>
+    <p id="komunikat">...</p>
+    <script>
+        function sprawdz() {
+            // sposób I
+            // const czyZaznacoznoOpcje1 = document.getElementById('cbOpcja1').checked;
+            // console.log(`czy opcja 1 jest zaznaczona: ${czyZaznacoznoOpcje1}`);
+
+            // const czyZaznacoznoOpcje2 = document.getElementById('cbOpcja2').checked;
+            // console.log(`czy opcja 2 jest zaznaczona: ${czyZaznacoznoOpcje2}`);
+
+            // const czyZaznacoznoOpcje3 = document.getElementById('cbOpcja3').checked;
+            // console.log(`czy opcja 3 jest zaznaczona: ${czyZaznacoznoOpcje3}`);
+
+
+            // let licznik = 0;
+            // let suma = 0;
+
+            // // niezależne if (nie tak, że if-else)
+            // if( czyZaznacoznoOpcje1 ){
+            //     licznik++; // licznik += 1     licznik = licznik + 1
+            //     suma += Number( document.getElementById('cbOpcja1').value );
+            // }
+
+            // if( czyZaznacoznoOpcje2 ){
+            //     licznik++;
+            //     suma += Number( document.getElementById('cbOpcja2').value );
+            // }
+
+            // if( czyZaznacoznoOpcje3 ){ 
+            //     licznik++;
+            //     suma += Number( document.getElementById('cbOpcja3').value );
+            // }
+
+            // document.getElementById('komunikat').textContent = `zaznaczono opcji: ${licznik}, suma wynosi: ${suma}`;
+
+
+            // sposób II
+            // querySelector - daje nam pierwszy pasujący (tylko jeden!!!) - nie pasuje!!!
+            const pierwszyZaznacoznyCheckbox = document.querySelector('input[type=checkbox]:checked');
+
+            if (pierwszyZaznacoznyCheckbox == null) {
+                alert("nie zaznaczono żadnej opcji");
+                return; // zatrzymanie
+            }
+
+            console.log(`ktory to element: ${pierwszyZaznacoznyCheckbox.id}`);
+
+
+            // querySelectorAll - daje nam tablicę elementów pasujących do selektora
+           // const wszystkieZaznaczoneElementy = document.querySelectorAll('input[type=checkbox]:checked'); // po typie
+            const wszystkieZaznaczoneElementy = document.querySelectorAll('input[class=grI]:checked'); // po klasie!!!
+
+            console.log(`ile elemntów zaznaczono: ${wszystkieZaznaczoneElementy.length}`);
+
+            let suma = 0;
+
+            wszystkieZaznaczoneElementy.forEach(
+                element =>{
+                    console.log( element.id );
+                    suma += Number( element.value );
+                }
+            );
+
+            document.getElementById('komunikat').textContent = `ilość zaznacoznbych elementów: 
+                                                                    ${wszystkieZaznaczoneElementy.length}, 
+                                                                    suma: ${suma}`
+
+
+        }
+    </script>
+</body>
+
+</html>

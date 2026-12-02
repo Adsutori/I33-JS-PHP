@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zamów kawę</title>
+</head>
+<body>
+    <h1>Zamów kawę</h1>
+
+    <form>
+        <label>
+            Wybierz kawę: 
+            <select id="rodzaj">
+                <option value="espresso" selected>Espresso</option>
+                <option value="latte">Latte</option>
+                <option value="cappuccino">Cappuccino</option>
+                <option value="americano">Americano</option>
+            </select>
+        </label> <br><br>
+
+        <fieldset>
+            <legend>Rozmiar kawy:</legend>
+            
+            <label>
+                <input type="radio" name="rozmiar" value="mala"> Mała
+            </label>
+
+            <label>
+                <input type="radio" name="rozmiar" value="srednia"> Średnia
+            </label>
+
+            <label>
+                <input type="radio" name="rozmiar" value="duza"> Duża
+            </label>
+        </fieldset> <br><br>
+
+        <fieldset>
+            <legend>Dodatki:</legend>
+            
+            <label>
+                <input type="checkbox" name="dodatki" value="mleko"> Mleko
+            </label>
+
+            <label>
+                <input type="checkbox" name="dodatki" value="cukier"> Cukier
+            </label>
+
+            <label>
+                <input type="checkbox" name="dodatki" value="syropWaniliowy"> Syrop waniliowy
+            </label>
+
+            <label>
+                <input type="checkbox" name="dodatki" value="czekolada"> Czekolada
+            </label>
+        </fieldset> <br><br>
+
+        <label>
+            Metoda płatności:
+            <select id="platnosc">
+                <option name="platnosc" value="gotowka" selected>Gotówka</option>
+                <option name="platnosc" value="karta">Karta</option>
+                <option name="platnosc" value="blik">BLIK</option>
+            </select>
+        </label> <br><br>
+
+        <input type="button" onclick="zamow()" value="Zamów">
+    </form>
+
+    <h3>Podsumowanie zamówienia:</h3> 
+
+    <p id="wynik"></p>
+
+    <script>
+        function zamow() {
+            let rozmiar = document.querySelector('input[name="rozmiar"]:checked')?.value;
+            let dodatki = document.querySelectorAll('input[name="dodatki"]:checked');
+
+            let wynik = document.getElementById('wynik');
+
+            if (rozmiar) {
+                let rodzajDisplay = document.querySelector('#rodzaj option:checked').textContent;
+                let rozmiarDisplay = document.querySelector('input[name="rozmiar"]:checked').parentElement.textContent.trim();
+                let platnoscDisplay = document.querySelector('select[id="platnosc"] option:checked').textContent;
+                let dodatkiDisplay ='';
+
+                if (dodatki.length !== 0) {
+                    let dodatkiLista = [];
+
+                    dodatki.forEach(dodatek => {
+                        dodatkiLista.push(dodatek.parentElement.textContent.trim());
+                    });
+
+                    dodatkiDisplay = dodatkiLista.join(', ');
+                } else {
+                    dodatkiDisplay = 'Brak';
+                }
+                
+                wynik.innerHTML = `
+                    <b>Kawa:</b> ${rodzajDisplay} (${rozmiarDisplay}) <br>
+                    <b>Dodaki:</b> ${dodatkiDisplay} <br>
+                    <b>Płatność:</b> ${platnoscDisplay}
+                `;
+            } else {
+                wynik.textContent = 'Proszę wybrać odpowiednie opcje!';
+            }
+        }
+    </script>
+</body>
+</html>

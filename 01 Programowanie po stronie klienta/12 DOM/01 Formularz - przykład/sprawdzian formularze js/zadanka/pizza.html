@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Pizza</title>
+</head>
+<body>
+    <h1>Formularz zamówienia pizzy</h1>
+
+    <form name="formularz">
+        <label>
+            Imię klienta: 
+            <input type="text" id="imie">
+        </label><br><br>
+
+        <label>
+            Telefon:
+            <input type="tel" id="telefon">
+        </label><br><br>
+
+        <label>
+            Adres dostawy: <br>
+            <textarea id="adres"></textarea>
+        </label><br><br>
+
+        <label>
+            Rozmiar pizzy: 
+            <select id="rozmiar">
+                <option selected>Mała</option>
+                <option>Średnia</option>
+                <option>Duża</option>
+            </select>
+        </label><br><br>
+
+        <fieldset>
+            <legend>Rodzaj ciasta: </legend>
+
+            <label>
+                <input type="radio" name="rodzaj">
+                Cienkie
+            </label><br>
+
+            <label>
+                <input type="radio" name="rodzaj">
+                Grube
+            </label><br>
+
+            <label>
+                <input type="radio" name="rodzaj">
+                Bezglutenowe
+            </label><br>
+        </fieldset><br><br>
+
+        <fieldset>
+            <legend>Dodatki: </legend>
+
+            <label>
+                <input type="checkbox" name="dodatki">
+                Ser
+            </label><br>
+
+            <label>
+                <input type="checkbox" name="dodatki">
+                Szynka
+            </label><br>
+
+            <label>
+                <input type="checkbox" name="dodatki">
+                Ananas
+            </label><br>
+
+            <label>
+                <input type="checkbox" name="dodatki">
+                Pieczarki
+            </label><br>
+
+            <label>
+                <input type="checkbox" name="dodatki">
+                Oliwki
+            </label><br>
+        </fieldset><br><br>
+
+        <label>
+            Ostrość sosu (1-5):
+            <input type="range" min="1" max="5" id="ostrosc">
+        </label><br><br>
+        
+        <label>
+            Komentarz do zamówienia: <br>
+            <textarea id="komentarz"></textarea>
+        </label><br><br>
+
+        <input type="submit" value="Zamów">
+    </form>
+
+    <script>
+        let formularz = document.forms['formularz'];
+
+        formularz.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            let imie = document.getElementById('imie').value;
+            let telefon = document.getElementById('telefon').value;
+            let adres = document.getElementById('adres').value;
+            let rozmiar = document.querySelector('select[id="rozmiar"] option:checked').textContent;
+            let rodzaj = document.querySelector('input[name="rodzaj"]:checked').parentElement.textContent.trim();
+            let ostrosc = document.getElementById('ostrosc').value;
+            let komentarz = document.getElementById('komentarz').value;
+
+            let dodatkiArrayRaw = document.querySelectorAll('input[name="dodatki"]:checked');
+            let dodatkiArray = [];
+
+            dodatkiArrayRaw.forEach(dodatek => {
+                dodatkiArray.push(dodatek.parentElement.textContent.trim());
+            });
+
+            let dodatki = dodatkiArray.join(', ');
+
+            console.log(imie);
+            console.log(telefon);
+            console.log(adres);
+            console.log(rozmiar);
+            console.log(rodzaj);
+            console.log(dodatki);
+            console.log(ostrosc);
+            console.log(komentarz);
+        });
+    </script>
+</body>
+</html>

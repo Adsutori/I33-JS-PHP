@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Formularz rejestracyjny</title>
+</head>
+<body>
+    <h1>Formularz rejestracyjny</h1>
+
+    <form name="formularz">
+        <label>
+            Imię i nazwisko:
+            <input type="text" id="imieNazwisko">
+        </label><br><br>
+
+        <label>
+            Data urodzenia
+            <input type="date" id="data">
+        </label><br><br>
+
+        <label>
+            Email:
+            <input type="email" id="email">
+        </label><br><br>
+
+        <label>
+            Kategoria wiekowa:
+            <select id="kategoria">
+                <option value="junior" selected>Junior</option>
+                <option value="senior">Senior</option>
+                <option value="masters">Masters</option>
+            </select>
+        </label><br><br>
+
+        <fieldset>
+            <legend>Poziom zaawansowania: </legend>
+
+            <label>
+                <input type="radio" name="poziom">
+                Początkujący
+            </label><br>
+
+            <label>
+                <input type="radio" name="poziom">
+                Średni
+            </label><br>
+
+            <label>
+                <input type="radio" name="poziom">
+                Zaawansowany
+            </label><br>
+        </fieldset><br><br>
+
+        <fieldset>
+            <legend>Usługi dodatkowe: </legend>
+
+            <label>
+                <input type="checkbox" name="uslugi">
+                Koszulka
+            </label><br>
+
+            <label>
+                <input type="checkbox" name="uslugi">
+                Numer startowy
+            </label><br>
+
+            <label>
+                <input type="checkbox" name="uslugi">
+                Napoje
+            </label><br>
+        </fieldset><br><br>
+
+        <label>
+            Uwagi: <br>
+            <textarea id="uwagi"></textarea>
+        </label> <br><br>
+
+        <input type="submit" value="Zarejestruj się">
+    </form>
+    
+    <p id="wynik"></p>
+        
+    <script>
+        let formularz = document.forms['formularz'];
+
+        formularz.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            let imieNazwisko = document.getElementById('imieNazwisko').value;
+            let data = document.getElementById('data').value;
+            let email = document.getElementById('email').value;
+            let kategoria = document.querySelector('select[id="kategoria"] option:checked').textContent;
+            let poziom = document.querySelector('input[name="poziom"]:checked')?.parentElement.textContent.trim();
+            let uslugi = document.querySelectorAll('input[name="uslugi"]:checked');
+            let uwagi = document.getElementById('uwagi').value;
+
+            let uslugiLista = [];
+
+            uslugi.forEach(usluga => {
+                uslugiLista.push(usluga.parentElement.textContent.trim());
+            });
+
+            let uslugiDisplay ='';
+
+            uslugiDisplay = uslugiLista.join(', ');
+
+            console.log(imieNazwisko);
+            console.log(data);
+            console.log(email);
+            console.log(kategoria);
+            console.log(poziom);
+            console.log(uslugiDisplay);
+            console.log(uwagi);
+        });
+
+
+        // let formularz = document.forms['formularz'];
+        // let wynik = document.getElementById('wynik');
+
+        // formularz.addEventListener('submit', function(event) {
+        //     event.preventDefault();
+
+        //     let imieNazwisko = document.getElementById('imieNazwisko')?.value;
+        //     let data = document.getElementById('data')?.value;
+        //     let email = document.getElementById('email')?.value;
+        //     let poziom = document.querySelector('input[name="poziom"]:checked')?.parentElement.textContent.trim();
+        //     let kategoria = document.querySelector('select[id="kategoria"] option:checked').textContent;
+        //     let uslugi = document.querySelectorAll('input[name="uslugi"]:checked');
+        //     let uwagi = document.getElementById('uwagi').value;
+
+        //     let uslugiLista = [];
+
+        //     uslugi.forEach(usluga => {
+        //         uslugiLista.push(usluga.parentElement.textContent.trim());
+        //     });
+
+        //     let uslugiDisplay = uslugiLista.join(', ');
+
+        //     console.log(imieNazwisko);
+        //     console.log(data);
+        //     console.log(email);
+        //     console.log(kategoria);
+        //     console.log(poziom);
+        //     console.log(uslugiDisplay);
+        //     console.log(uwagi);
+        // });
+    </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Przykład z radiobuttonami - temperatury</title>
+</head>
+
+<body>
+    <h1>Przeliczanie temperatur</h1>
+    <form>
+        <label>
+            Temp. C
+            <input id="tempC" type="number">
+        </label> 
+
+        <fieldset>
+            <legend>Dokonaj wyboru:</legend>
+            <label>
+                <input id="wyborF" type="radio" name="wybor" value="F">
+                Fahrenheita
+            </label>
+            <br>
+            <label>
+                <input id="wyborK" type="radio" name="wybor" value="K">
+                Kelvina
+            </label>
+            <br>
+            <label>
+                <input id="wyborFK" type="radio" name="wybor" value="FK">
+                F & K
+            </label>
+        </fieldset>
+
+        <input type="button" value="Przelicz" onclick="przelicz();">
+    </form>
+    <p id="odp">Miejsce na wyniki...</p>
+    <script>
+        function przelicz(){
+            console.log("Przycisk działa!");
+            // 1. Zbieranie dnaych z formularza
+            const dostepDoPolaTempC = document.getElementById('tempC');
+
+            if( dostepDoPolaTempC.value == "" ){
+                alert("Nie podano temperatury");
+                return; // koniec, bo nie podano wartości dla TempC
+            }
+
+
+            const C = Number( dostepDoPolaTempC.value );
+
+            const dostepDoPolaWyboruZaznaczonego = document.querySelector( "input[name=wybor]:checked" );
+            // do metody/funkcji querySelector() podajemy składnię CSS
+            // input[name=wybor]:checked - dostań się do znacznika input z atrybutem name o wartości wybor,
+            // dodstkowo musi być zaznaczony
+
+            if( dostepDoPolaWyboruZaznaczonego == null ){
+                alert("Wybierz opcję!");
+                return; // koniec wykonania funkcji
+            }
+
+            const wybor = dostepDoPolaWyboruZaznaczonego.value;
+            console.log(`wybor: ${wybor}`);
+
+            // 2. Intepretacja wyboru/radio i obliczenia oraz przygotowanie komunikatu
+
+            let komunikat;
+            const F = C * 9/5 + 32;
+            const K = C + 273.15;
+
+            switch( wybor ){
+                case 'F':
+                    komunikat = `Temperatura w skali Celsjusza ${C} przeliczona na skalę Fahrenheita wynosi ${F}.`;
+                    break;
+                case 'K':
+                    komunikat = `Temperatora w skali Celsjusza ${C} przeliczona na skalę Kelivina wynosi ${K}.`; 
+                    break;
+                case 'FK': 
+                    komunikat = `Temperatora w skali Celsjusza ${C} przeliczona na skalę Fahrenheita wynosi ${F} a na skalę Kelivina wynosi ${K}.`;
+            }
+
+            // 3. Publikowanie komunikatu w akapicie
+            document.getElementById('odp').textContent = komunikat;
+        }
+    </script>
+</body>
+
+</html>
