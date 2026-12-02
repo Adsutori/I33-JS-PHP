@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Obliczenia dla walca</title>
+</head>
+<body>
+    <img src="walec_wzory.png" alt="walec_wzory" style="width: 300px;"><br><br>
+
+    <form>
+        <label>
+            Promień podstawy:
+            <input type="number" id="promien">
+        </label> <br><br>
+
+        <label>
+            Wysokość walca:
+            <input type="number" id="wysokosc">
+        </label> <br><br>
+        
+        <label>
+            Wybór obliczeń:
+            <select id="wybor">
+                <option selected disabled>---------------</option>
+                <option value="polePodstawy">pole podstawy</option>
+                <option value="poleBoczne">pole boczne</option>
+                <option value="poleCalkowite">pole całkowite</option>
+                <option value="objetosc">objętość</option>
+            </select>
+        </label> <br><br>
+
+        <input type="button" value="Oblicz" onclick="oblicz()">
+    </form>
+
+    <p id="odp"></p>
+
+    <script>
+        function oblicz() {
+            let r = Number(document.getElementById('promien').value);
+            let h = Number(document.getElementById('wysokosc').value);
+            let wybor = document.querySelector('select[id="wybor"] option:checked')?.value;
+
+            console.log(r);
+            console.log(h);
+            console.log(wybor);
+
+            const polePodstawy = Math.PI * ( r ** 2 );
+            const poleBoczne = 2 * Math.PI * r * h;
+            const poleCalkowite = 2 * polePodstawy + poleBoczne;
+            const objetosc = polePodstawy * h;
+
+            let odp = document.getElementById('odp');
+
+            if (r > 0 && h > 0 && wybor !== '---------------') {
+                switch (wybor) {
+                    case 'polePodstawy':
+                        odp.textContent = `Walec o promieniu podstawy równym ${r} i wysokości ${h} ma pole podstawy ${polePodstawy.toFixed(2)}.`
+                        break;
+                    case 'poleBoczne':
+                        odp.textContent = `Walec o promieniu podstawy równym ${r} i wysokości ${h} ma pole boczne ${poleBoczne.toFixed(2)}.`
+                        break;
+                    case 'poleCalkowite':
+                        odp.textContent = `Walec o promieniu podstawy równym ${r} i wysokości ${h} ma pole całkowite ${poleCalkowite.toFixed(2)}.`
+                        break;
+                    case 'objetosc':
+                        odp.textContent = `Walec o promieniu podstawy równym ${r} i wysokości ${h} ma objętość ${objetosc.toFixed(2)}.`
+                        break;
+                }
+            } else {
+                odp.textContent = 'wez wpisz dane normalne';
+            }
+        }
+    </script>
+</body>
+</html>
