@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Wypożyczalnia samochodów</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+    <section id="baner">
+        <img src="zdjecia/kluczyk.png" alt="kluczyk" id="kluczyk">
+        <img src="zdjecia/auto.png" alt="auto" id="auto">
+        <h1>Wypożyczalnia samochodów</h1>
+    </section>
+
+    <section id="lewy">
+        <hr>
+        <h2>Nasza flota</h2>
+        <p><img src="zdjecia/captur_mini.png" alt="auto1" id="auto1"></p>
+        <p><img src="zdjecia/leon_mini.png" alt="auto2" id="auto2"></p>
+        <p><img src="zdjecia/octavia_mini.png" alt="auto3" id="auto3"></p>
+        <p><img src="zdjecia/trafic_mini.png" alt="auto4" id="auto4"></p>
+        <hr>
+        <h2><a href="cennik.html">Cennik</a></h2>
+        <hr>
+    </section>
+
+    <section id="prawy">
+        <h1>Samochód</h1>
+        <p id="nazwa">Renault Captur</p>
+        <img src="zdjecia/captur.png" alt="foto" id="foto">
+    </section>
+
+    <section id="stopka">
+        <p>Autor strony: <i>00000000000</i></p>
+    </section>
+
+    <script>
+        let foto = document.getElementById('foto');
+        let nazwa = document.getElementById('nazwa');
+
+        let auto1 = document.getElementById('auto1');
+        let auto2 = document.getElementById('auto2');
+        let auto3 = document.getElementById('auto3');
+        let auto4 = document.getElementById('auto4');
+
+        auto1.addEventListener('click', function() {
+            foto.src = 'zdjecia/captur.png';
+            nazwa.innerHTML = 'Renault Captur';
+        });
+
+        auto2.addEventListener('click', function() {
+            foto.src = 'zdjecia/leon.png';
+            nazwa.innerHTML = 'Seat Leon';
+        });
+
+        auto3.addEventListener('click', function() {
+            foto.src = 'zdjecia/octavia.png';
+            nazwa.innerHTML = 'Skoda Octavia';
+        });
+
+        auto4.addEventListener('click', function() {
+            foto.src = 'zdjecia/trafic.png';
+            nazwa.innerHTML = 'Renault Trafic';
+        });
+    </script>
+</body>
+</html>

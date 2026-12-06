@@ -1,0 +1,78 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#baner {
+    background-color: #287396;
+    text-align: center;
+    color: white;
+    height: 260px;
+}
+
+#kluczyk {
+    float: left;
+}
+
+#auto {
+    float: right;
+}
+
+#baner h1 {
+    color: red;
+    font-size: 40px;
+    padding: 50px;
+}
+
+#lewy {
+    background-color: #287396;
+    text-align: center;
+    color: white;
+    height: 600px;
+    width: 20%;
+    float: left;
+}
+
+#prawy {
+    background-color: #F7C43B;
+    text-align: center;
+    color: #886829;
+    height: 600px;
+    width: 80%;
+    float: left;
+}
+
+#stopka {
+    background-color: #287396;
+    text-align: center;
+    color: white;
+    clear: both;
+}
+
+#lewy h2 a {
+    color: white;
+    text-decoration: none;
+}
+
+#prawy img {
+    width: 40%;
+    margin: 20px;
+}
+
+#glowny {
+    background-color: #F7C43B;
+    text-align: center;
+    color: #886829;
+    height: 500px;
+}
+
+table {
+    width: 500px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+td {
+    border: 1px solid black;
+}
