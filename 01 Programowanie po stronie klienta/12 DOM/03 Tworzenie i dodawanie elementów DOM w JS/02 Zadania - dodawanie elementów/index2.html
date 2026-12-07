@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamiczna lista zakupów</title>
+    <style>
+        * {
+            font-family: sans-serif;
+        }
+
+        input[type=button] {
+
+        }
+    </style>
+</head>
+<body>
+    <h1>Lista zakupów</h1>
+
+    <form>
+        <label>
+            Produkt: 
+            <input type="text" name="produkt" id="produkt" placeholder="Wpisz nazwę produktu">
+        </label> <br><br>
+
+        <label>
+            <input type="checkbox" name="czyKupione" id="czyKupione"> Kupione
+        </label> <br><br>
+
+        <input type="button" name="dodajButton" id="dodajButton" value="Dodaj">
+    </form>
+
+    <ul id="lista"></ul>
+
+    <script>
+        let dodajButton = document.getElementById('dodajButton');
+        let lista = document.getElementById('lista');
+
+        dodajButton.addEventListener('click', function() {
+            let produktInput = document.getElementById('produkt');
+            let produktNazwa = (produktInput.value).trim();
+            let czyKupione = document.getElementById('czyKupione').checked;
+
+            if (produktNazwa === '') {
+                alert('Proszę wpisać nazwę produktu!');
+                return;
+            }
+
+            let nowyLi = document.createElement('li');
+            let nowyChk = document.createElement('input');
+            let spanTekst = document.createElement('span');
+
+            nowyChk.type = 'checkbox';
+            nowyChk.checked = czyKupione;
+            spanTekst.textContent = produktNazwa;
+
+            if (czyKupione) {
+                spanTekst.style.textDecoration = 'line-through';
+                spanTekst.style.color = '#808080';
+            }
+
+            nowyChk.addEventListener('change', function() {
+                if (nowyChk.checked) {
+                    spanTekst.style.textDecoration = 'line-through';
+                    spanTekst.style.color = '#808080';
+                } else {
+                    spanTekst.style.textDecoration = 'none';
+                    spanTekst.style.color = 'inherit';
+                }
+            });
+
+            nowyLi.appendChild(nowyChk);
+            nowyLi.appendChild(document.createTextNode(' '));
+            nowyLi.appendChild(spanTekst);
+            lista.appendChild(nowyLi);
+
+            produktInput.value = '';
+            document.getElementById('czyKupione').checked = false;
+        });
+    </script>
+</body>
+</html>

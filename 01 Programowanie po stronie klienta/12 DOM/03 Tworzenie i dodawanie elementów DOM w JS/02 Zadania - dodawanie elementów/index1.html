@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamiczna lista</title>
+    <style>
+        * {
+            font-family: sans-serif;
+            color: white;
+            background-color: rgb(59, 59, 59);
+            font-size: 16px;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        input {
+            border: solid white 1px;
+            border-radius: 20px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        input[type=button] {
+            margin-left: 10px;
+        }
+
+        input[type=button]:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <h1>Dynamiczna lista</h1>
+
+    <form>
+        <label>
+            Nowa wartość elementu listy: <br>
+            <input type="text" id="wartosc" name="wartosc">
+        </label>
+
+        <input type="button" value="Dodaj element" id="dodajElementButton">
+    </form>
+
+    <ol id="lista">
+        <li>Element 1</li>
+        <li>Element 2</li>
+    </ol>
+
+    <script>
+        let dodajElementButton = document.getElementById('dodajElementButton');
+
+        dodajElementButton.addEventListener('click', function() {
+            let wartosc = document.getElementById('wartosc').value;
+
+            if (wartosc === '') {
+                alert('Wpisz coś! Nie wstawiamy pustej wartości!');
+            } else {
+                const nowyLi = document.createElement('li');
+                nowyLi.textContent = wartosc.trim();
+
+                lista.appendChild(nowyLi);
+            }
+        });
+    </script>
+</body>
+</html>
