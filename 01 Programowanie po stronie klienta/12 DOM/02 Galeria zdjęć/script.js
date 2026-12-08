@@ -1,41 +1,35 @@
-console.log("Skrypt zostal ladnie pieknie super podlaczony")
-
-
-const danewtablicy = [
-    ["tytuł 1 zdjecia", "opis zdjecia nr 1", "13.jpg"],
-    ["tytuł 2 zdjecia", "opis zdjecia nr 2", "14.jpg"],
-    ["tytuł 3 zdjecia", "opis zdjecia nr 3", "15.jpg"]
-
+const daneWTablicy = [
+    ['tytul 1 zdjecia', 'opis 1 zdjecia', '13.jpg'],
+    ['tytul 2 zdjecia', 'opis 2 zdjecia', '14.jpg'],
+    ['tytul 3 zdjecia', 'opis 3 zdjecia', '15.jpg'],
 ]
 
-console.log(danewtablicy[2][2]);
+let aktualneZdjecie = 0;
 
-let ktorezdjecie = 0;
+function ustawzdjecie(numer) {
+    tytulzdjecia.textContent = daneWTablicy[numer][0];
+    duzezdjecie.src = daneWTablicy[numer][2];
+    opiszdjecia.textContent = daneWTablicy[numer][1];
 
-
-function ustawzdjecie(nr) {
-    console.log(`ustawiamy zdjecie nr ${nr}`)
-
-    tytulzdjecia.textContent = danewtablicy[nr][0];
-    duzezdjecie.src = (danewtablicy[nr][2]);
-    duzezdjecie.alt = danewtablicy[nr][1];
-    opiszdjecia.textContent = danewtablicy[nr][1];
-
-    ktorezdjecie = nr;
+    aktualneZdjecie = numer;
 }
 
 function poprzedniezdjecie() {
-    if (ktorezdjecie > 0)
-        ustawzdjecie(ktorezdjecie - 1);
-    else {
-        ustawzdjecie(2);
+    if (aktualneZdjecie !== 0) {
+        aktualneZdjecie--;
+        ustawzdjecie(aktualneZdjecie);
+    } else {
+        aktualneZdjecie = 2;
+        ustawzdjecie(aktualneZdjecie);
     }
 }
 
 function nastepnezdjecie() {
-    if (ktorezdjecie < 2) {
-        ustawzdjecie(ktorezdjecie + 1);
+    if (aktualneZdjecie !== 2) {
+        aktualneZdjecie++;
+        ustawzdjecie(aktualneZdjecie);
     } else {
-        ustawzdjecie(0);
+        aktualneZdjecie = 0;
+        ustawzdjecie(aktualneZdjecie);
     }
 }
